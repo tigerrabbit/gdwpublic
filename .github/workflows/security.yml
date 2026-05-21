@@ -1,0 +1,45 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly on Monday 08:00 UTC
+    - cron: "0 8 * * 1"
+
+jobs:
+  bandit:
+    name: Bandit static security scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.11.14"
+
+      - name: Install dev dependencies
+        run: uv sync --group dev
+
+      - name: Run Bandit on app.py
+        run: uv run bandit app.py -ll
+
+  pip-audit:
+    name: pip-audit CVE scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.11.14"
+
+      - name: Install all dependencies
+        run: uv sync
+
+      - name: Run pip-audit
+        run: uv run pip-audit
