@@ -30,7 +30,7 @@ dependencies = [
 dev = [
     "bandit>=1.9.4",
     "pip-audit>=2.8.0",
-    # vulture intentionally excluded — this repo has no production code to scan
+    # dead-code scanning excluded — this repo has no production code to analyse
 ]
 
 [tool.bandit]
