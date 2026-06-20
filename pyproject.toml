@@ -11,7 +11,7 @@ dependencies = [
     "uvicorn>=0.30",
     # Data / ORM
     "sqlmodel>=0.0.38,<1.0",
-    "pydantic-settings>=2.0,<3.0",
+    "pydantic-settings>=2.14.2,<3.0",
     "psycopg2-binary>=2.9.12",
     "psycopg[binary]>=3.2.1",
     "polars>=1.40.1",
